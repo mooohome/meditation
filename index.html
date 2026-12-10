@@ -83,6 +83,7 @@ input.gr{width:100%;min-height:44px;margin:4px 0;border-radius:12px;border:1px s
 
   <div id="v-today" class="col">
     <div class="quote" id="quote"></div>
+    <div class="quote" style="padding:12px 16px"><div class="ar" style="font-size:21px">طنش تعش تنتعش، طنش تعيش تاكل قراقيش</div><p class="note" style="margin-top:4px">شعارك في الحياة</p></div>
     <div class="qrow">
       <button class="qb" id="qCalm">هدوء 3 دقائق<br><span class="note">بعد الشيفت</span></button>
       <button class="qb" id="qSleep">وضع النوم<br><span class="note">الصوت يخفت تدريجيا</span></button>
@@ -353,8 +354,7 @@ var Q=[['أَلَا بِذِكْرِ اللَّهِ تَطْمَئِنُّ ال�
 ['وَهُوَ مَعَكُمْ أَيْنَ مَا كُنتُمْ','','سورة الحديد 57:4'],
 ['وَقُل رَّبِّ زِدْنِي عِلْمًا','','سورة طه 20:114'],
 ['اللَّهُمَّ إِنِّي أَعُوذُ بِكَ مِنَ الْهَمِّ وَالْحَزَنِ','','دعاء، رواه البخاري'],
-['لَا حَوْلَ وَلَا قُوَّةَ إِلَّا بِاللَّهِ','','متفق عليه'],
-['طنش تعش تنتعش، طنش تعيش تاكل قراقيش','','شعارك في الحياة']];
+['لَا حَوْلَ وَلَا قُوَّةَ إِلَّا بِاللَّهِ','','متفق عليه']];
 var qn=Math.floor((Date.now()-new Date().getTimezoneOffset()*60000)/864e5);
 function quote(){var q=Q[qn%Q.length];$('quote').innerHTML='<div class="ar">'+q[0]+'</div><div>'+q[1]+'</div><p class="note" style="margin-top:6px">'+q[2]+'</p>'}
 $('quote').onclick=function(){qn++;quote()}
