@@ -1,0 +1,491 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Meditation</title>
+<meta name="theme-color" content="#5c1236">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Meditation">
+<link rel="apple-touch-icon" href="../icon.png">
+<link rel="icon" href="../icon.png">
+<link rel="manifest" href="manifest.webmanifest">
+<style>
+:root{--a:#ff4d97;--a2:#ff7ab2;--bg1:#7a1a47;--bg2:#5c1236;--bg3:#3f0a24;--ink:#ffe3ee;--mut:#e9a9c4;--on:#2c0719}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;height:100%;background:var(--bg2);color:var(--ink);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;overscroll-behavior:none}
+body{min-height:100vh;min-height:100dvh;display:flex;flex-direction:column;background:radial-gradient(120% 80% at 50% 0%,var(--bg1) 0%,var(--bg2) 55%,var(--bg3) 100%)}
+.app{width:100%;max-width:560px;margin:0 auto;flex:1;display:flex;flex-direction:column;gap:14px;padding:calc(env(safe-area-inset-top) + 18px) 20px 96px}
+h1{margin:0;font-size:28px;font-weight:600;letter-spacing:-.02em;color:#fff}
+h2{margin:0 0 8px;font-size:17px;font-weight:600;color:#fff}
+.sub{color:var(--mut);font-size:14px;margin:2px 0 0}
+.card{padding:14px 16px;border-radius:18px;background:rgba(255,255,255,.07)}
+.streak{display:flex;align-items:center;gap:14px;flex-wrap:wrap;padding:14px 16px;border-radius:18px;background:color-mix(in srgb,var(--a) 16%,transparent)}
+.num{font-size:42px;line-height:1;font-weight:700;color:var(--a2)}
+.dots{display:flex;justify-content:space-between;width:100%}
+.dot{width:34px;height:34px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:12px;background:rgba(0,0,0,.25);color:var(--mut)}
+.dot.on{background:var(--a);color:var(--on);font-weight:700}
+button{font:inherit;cursor:pointer;color:inherit}
+.chip{min-height:44px;padding:0 16px;border-radius:22px;border:1px solid color-mix(in srgb,var(--a) 55%,#000);background:transparent;color:var(--ink)}
+.chip.on{background:var(--a);border-color:var(--a);color:var(--on);font-weight:600}
+.row{display:flex;gap:8px;flex-wrap:wrap}
+.main{min-height:54px;min-width:200px;border-radius:27px;border:0;background:var(--a);color:var(--on);font-size:18px;font-weight:600}
+.main.alt{background:transparent;color:var(--a2);border:1px solid var(--a)}
+.panel{display:flex;flex-direction:column;align-items:center;gap:14px;padding:20px 12px;border-radius:24px;background:rgba(0,0,0,.22);border:1px solid color-mix(in srgb,var(--a) 28%,transparent);text-align:center}
+.orbbox{width:min(40vw,150px);height:min(40vw,150px);display:flex;align-items:center;justify-content:center}
+.orb{width:100%;height:100%;border-radius:50%;background:radial-gradient(circle at 35% 30%,#ffd1e3,var(--a) 45%,color-mix(in srgb,var(--a) 60%,#000) 100%);box-shadow:0 0 60px color-mix(in srgb,var(--a) 45%,transparent);transition:transform .6s ease-in-out;transform:scale(.55)}
+.orb.pulse{animation:pulse 10s ease-in-out infinite}
+@keyframes pulse{0%{transform:scale(.55)}40%{transform:scale(1)}100%{transform:scale(.55)}}
+@keyframes sway{0%,100%{transform:rotate(-3.5deg)}50%{transform:rotate(3.5deg)}}
+@keyframes wave{0%,100%{transform:rotate(8deg)}50%{transform:rotate(-24deg)}}
+@keyframes tilt{0%,100%{transform:rotate(-5deg)}50%{transform:rotate(5deg)}}
+@keyframes gleam{0%,78%{transform:translateX(0);opacity:0}82%{opacity:.9}92%{transform:translateX(50px);opacity:.9}96%,100%{transform:translateX(56px);opacity:0}}
+@keyframes flyaway{0%{transform:translate(0,0) rotate(0);opacity:0}6%{opacity:1}70%{opacity:1}100%{transform:translate(-190px,-85px) rotate(-14deg);opacity:0}}
+@keyframes flap{0%,100%{transform:scaleY(1)}50%{transform:scaleY(.4)}}
+.tguy{animation:sway 3.4s ease-in-out infinite;transform-origin:100px 232px}
+.tarm{animation:wave 1.3s ease-in-out infinite;transform-origin:134px 146px}
+.thead{animation:tilt 4.2s ease-in-out infinite;transform-origin:100px 118px}
+.tgleam{animation:gleam 4.2s linear infinite}
+.tfly{animation:flyaway 5.5s ease-in infinite}
+.tflap{animation:flap .5s ease-in-out infinite;transform-origin:10px 0}
+.big{font-size:32px;font-weight:500;color:#fff;line-height:1.25;min-height:40px}
+body.large .big{font-size:44px}
+.ar{font-size:30px;direction:rtl;color:#fff}
+.note{font-size:13px;color:var(--mut);margin:0;line-height:1.5}
+.hide{display:none!important}
+.done{padding:12px 16px;border-radius:14px;background:color-mix(in srgb,var(--a) 22%,transparent);text-align:center}
+.bar{height:10px;border-radius:5px;background:rgba(0,0,0,.3);overflow:hidden}
+.bar>i{display:block;height:100%;background:var(--a);width:0}
+.mood{display:flex;gap:8px;justify-content:center}
+.mood button{width:44px;height:44px;border-radius:50%;border:1px solid color-mix(in srgb,var(--a) 55%,#000);background:transparent}
+.mood button.on{background:var(--a);color:var(--on);font-weight:700}
+.tap{width:min(60vw,220px);height:min(60vw,220px);border-radius:50%;border:0;background:radial-gradient(circle at 35% 30%,#ffd1e3,var(--a) 50%,color-mix(in srgb,var(--a) 55%,#000));color:var(--on);font-size:56px;font-weight:700;box-shadow:0 0 50px color-mix(in srgb,var(--a) 40%,transparent)}
+.nav{position:fixed;left:0;right:0;bottom:0;display:flex;justify-content:center;background:rgba(40,6,24,.92);backdrop-filter:blur(8px);padding:6px 6px calc(env(safe-area-inset-bottom) + 6px);border-top:1px solid rgba(255,255,255,.08)}
+.nav div{display:flex;width:100%;max-width:560px}
+.nav button{flex:1;min-height:48px;border:0;background:transparent;color:var(--mut);font-size:12.5px;border-radius:12px}
+.nav button.on{color:#fff;background:color-mix(in srgb,var(--a) 28%,transparent);font-weight:600}
+label.set{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:6px 0}
+.col{display:flex;flex-direction:column;gap:14px}
+.sub-chips{display:flex;gap:8px;flex-wrap:wrap;justify-content:center}
+.quote{padding:18px 16px;border-radius:20px;background:color-mix(in srgb,var(--a) 14%,transparent);text-align:center}
+.quote .ar{font-size:26px;line-height:1.7;margin-bottom:6px}
+.qrow{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.qb{min-height:64px;border-radius:16px;border:1px solid color-mix(in srgb,var(--a) 40%,#000);background:rgba(255,255,255,.05);font-size:14px;padding:8px}
+input.gr{width:100%;min-height:44px;margin:4px 0;border-radius:12px;border:1px solid color-mix(in srgb,var(--a) 40%,#000);background:rgba(0,0,0,.25);color:#fff;font:inherit;padding:0 12px}
+.chart{display:flex;align-items:flex-end;justify-content:space-between;gap:6px;height:110px;margin-top:6px}
+.chart div{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;gap:4px;height:100%;font-size:11px;color:var(--mut)}
+.chart i{display:block;width:100%;border-radius:6px 6px 0 0;background:var(--a);min-height:3px}
+.chart i.empty{background:rgba(255,255,255,.12)}
+#sleepOv{position:fixed;inset:0;background:#050206;z-index:50;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;color:#5b4a54;text-align:center;padding:30px}
+#sleepOv b{font-size:18px;font-weight:400}
+.clock{font-size:clamp(56px,20vw,88px);font-weight:300;color:#fff;font-variant-numeric:tabular-nums;line-height:1}
+.hist div{display:flex;justify-content:space-between;font-size:13px;padding:3px 0;color:var(--mut)}
+</style>
+</head>
+<body>
+<main class="app">
+  <div><h1>Meditation</h1><p class="sub">Quiet time, a few minutes a day</p></div>
+  <section class="streak" id="streakCard">
+    <div class="num" id="streak">0</div>
+    <div><strong>day streak</strong><div class="sub" id="today">Not yet today</div></div>
+    <div class="dots" id="dots"></div>
+  </section>
+
+  <div id="v-today" class="col">
+    <div class="quote" id="quote"></div>
+    <div class="qrow">
+      <button class="qb" id="qCalm">3 min calm<br><span class="note">after a shift</span></button>
+      <button class="qb" id="qSleep">Sleep mode<br><span class="note">sound fades out</span></button>
+    </div>
+    <div class="card"><h2>How was your day?</h2>
+      <p class="note" style="margin-bottom:8px">1 calm, 5 very stressed</p>
+      <div class="mood" id="stressRow"></div></div>
+    <div class="card"><h2>3 good things today</h2>
+      <input class="gr" id="g0" maxlength="120" placeholder="1"><input class="gr" id="g1" maxlength="120" placeholder="2"><input class="gr" id="g2" maxlength="120" placeholder="3">
+      <p class="note" id="gNote">Saved on this phone only.</p></div>
+    <div class="card"><h2>One line about your day</h2>
+      <input class="gr" id="noteIn" maxlength="200" placeholder="Write what is on your mind...">
+      <p class="note">Saved on this phone only.</p></div>
+  </div>
+
+  <div class="sub-chips" id="pChips"></div>
+  <section id="v-breathe" class="panel">
+    <div class="row" id="patterns"></div>
+    <div class="row" id="rounds"></div>
+    <div class="orbbox"><div class="orb" id="orb"></div></div>
+    <div class="big" id="phase">Ready</div>
+    <p class="note" id="cyc"></p>
+    <div class="mood" id="moodBefore"></div>
+    <p class="note" id="moodHint">How do you feel now? (optional)</p>
+    <button class="main" id="goB">Begin</button>
+  </section>
+
+  <section id="v-guided" class="panel hide">
+    <div class="row" id="gList"></div>
+    <div class="orbbox"><div class="orb pulse" style="transform:scale(.7)" id="gOrb"></div></div>
+    <div class="big" id="gText">Choose a session</div>
+    <p class="note" id="gSub"></p>
+    <div class="mood" id="moodBefore2"></div>
+    <p class="note">How do you feel now? (optional)</p>
+    <button class="main" id="goG">Begin</button>
+  </section>
+
+  <section id="v-dhikr" class="panel hide">
+    <div class="row" id="dPhrases"></div>
+    <div class="row" id="dTargets"></div>
+    <div class="ar" id="dAr"></div>
+    <button class="tap" id="tap">0</button>
+    <p class="note" id="dNote">Tap once for each dhikr, slowly, breathing calmly.</p>
+    <button class="main alt" id="dReset">Reset</button>
+  </section>
+
+  <div class="sub-chips" id="mChips"></div>
+  <section id="v-sleep" class="panel hide">
+    <p class="note">Dark, calm screen. The sound fades out slowly and stops by itself.</p>
+    <div class="row" id="sleepLen"></div>
+    <div class="row" id="sleepSnd"></div>
+    <button class="main" id="goS">Start sleep mode</button>
+    <p class="note">Tap the screen to stop. Keep the phone plugged in or the screen may dim.</p>
+  </section>
+  <section id="v-focus" class="panel hide">
+    <div class="note" id="fMode">Focus 25 min, break 5 min</div>
+    <div class="clock" id="fClock">25:00</div>
+    <p class="note" id="fInfo">Pomodoros today: 0</p>
+    <button class="main" id="goF">Start focus</button>
+    <button class="main alt" id="fSkip" style="min-height:44px;font-size:15px">Reset</button>
+  </section>
+  <section id="v-progress" class="hide col">
+    <div class="card"><h2>Today</h2><div class="bar"><i id="goalBar"></i></div><p class="note" id="goalTxt" style="margin-top:8px"></p></div>
+    <div class="card"><h2>This week</h2><p class="note" id="weekTxt"></p></div>
+    <div class="card"><h2>Calm minutes this week</h2><div class="chart" id="minChart"></div></div>
+    <div class="card"><h2>Streak</h2><p class="note" id="streakTxt"></p></div>
+    <div class="card"><h2>Stress this week</h2><div class="chart" id="stressChart"></div><p class="note" id="stressTxt" style="margin-top:8px"></p></div>
+    <div class="card"><h2>Mood before and after</h2><div class="hist" id="moodHist"></div></div>
+    <div class="card"><h2>Your notes</h2><div class="hist" id="noteHist"></div></div>
+  </section>
+
+  <section id="v-adhkar" class="hide col">
+    <div class="sub-chips" id="aChips"></div>
+    <div class="col" id="aList"></div>
+  </section>
+
+  <section id="v-settings" class="hide col">
+    <div class="card"><h2>Bell</h2><div class="row" id="bells"></div><div class="row" style="margin-top:8px"><button class="chip" id="testBell">Hear it</button></div></div>
+    <div class="card"><h2>Background sound</h2><div class="row" id="sounds"></div><p class="note" style="margin-top:8px">Plays during a session only.</p></div>
+    <div class="card"><h2>Daily goal</h2><div class="row" id="goals"></div></div>
+    <div class="card"><h2>Colour</h2><div class="row" id="colors"></div></div>
+    <div class="card"><label class="set"><span>Large text</span><button class="chip" id="bigBtn">Off</button></label></div>
+    <p class="note">Everything is saved on this device only.</p>
+  </section>
+
+  <section id="v-tansh" class="hide col">
+    <div class="card" style="text-align:center;padding:26px 16px">
+      <svg viewBox="0 0 200 250" style="width:min(66vw,240px)" role="img" aria-label="a smug relaxed guy">
+        <ellipse cx="100" cy="232" rx="42" ry="7" style="fill:rgba(0,0,0,.25)"/>
+        <g class="tguy">
+          <rect x="84" y="202" width="13" height="26" rx="6" style="fill:#2c0719"/>
+          <rect x="104" y="202" width="13" height="26" rx="6" style="fill:#2c0719"/>
+          <path d="M72 138 q28 -14 56 0 l8 66 q-36 12 -72 0 z" style="fill:var(--a)"/>
+          <rect x="94" y="122" width="12" height="16" style="fill:#f2c99b"/>
+          <path d="M70 146 q-16 18 -8 42" style="stroke:#f2c99b;stroke-width:11;fill:none;stroke-linecap:round"/>
+          <g class="tarm">
+            <path d="M132 146 q24 -4 30 -36" style="stroke:#f2c99b;stroke-width:11;fill:none;stroke-linecap:round"/>
+            <circle cx="164" cy="104" r="9" style="fill:#f2c99b"/>
+            <path d="M158 96 l-3 -7 M163 94 l0 -8 M168 96 l3 -7" style="stroke:#f2c99b;stroke-width:3;fill:none;stroke-linecap:round"/>
+          </g>
+          <g class="thead">
+            <circle cx="100" cy="92" r="33" style="fill:#f2c99b"/>
+            <path d="M68 84 q4 -28 32 -28 q28 0 32 28 q-14 -12 -32 -12 q-18 0 -32 12z" style="fill:#3a2a20"/>
+            <rect x="71" y="83" width="25" height="14" rx="6" style="fill:#1d0a13"/>
+            <rect x="104" y="83" width="25" height="14" rx="6" style="fill:#1d0a13"/>
+            <rect x="95" y="88" width="10" height="4" style="fill:#1d0a13"/>
+            <g class="tgleam"><rect x="74" y="84" width="5" height="12" rx="2" style="fill:rgba(255,255,255,.85)"/></g>
+            <path d="M92 114 q16 8 24 -4" style="stroke:#a05a3a;stroke-width:3;fill:none;stroke-linecap:round"/>
+          </g>
+        </g>
+        <g transform="translate(172,70)"><g class="tfly"><g class="tflap">
+          <path d="M0 0 q5 -7 10 0 q5 -7 10 0" style="stroke:#ffe3ee;stroke-width:2.5;fill:none;stroke-linecap:round"/>
+        </g></g></g>
+      </svg>
+      <div class="ar" style="font-size:28px;margin-top:10px">طنش تعش تنتعش</div>
+      <div class="ar" style="font-size:28px">طنش تعيش تاكل قراقيش</div>
+      <p class="note" style="margin-top:10px">Your life motto</p>
+    </div>
+  </section>
+
+  <div class="done hide" id="done" role="status"></div>
+<div id="sleepOv" class="hide"><b>Sleep well</b><span>Tap anywhere to stop</span></div>
+</main>
+<nav class="nav"><div id="nav"></div></nav>
+
+<script>
+(function(){
+var $=function(i){return document.getElementById(i)};
+var fast=location.search.indexOf('fast')>=0, K=fast?1:10; // fast: durations x0.1
+var KEY='meditation.v2';
+var S={sessions:[],moods:[],stress:{},grat:{},pomo:{},note:{},set:{bell:'soft',sound:'off',goal:10,color:'pink',large:false}};
+function load(){
+  try{var x=JSON.parse(localStorage.getItem(KEY)||'null');if(x){S.sessions=x.sessions||[];S.moods=x.moods||[];S.stress=x.stress||{};S.grat=x.grat||{};S.pomo=x.pomo||{};S.note=x.note||{};for(var k in x.set)S.set[k]=x.set[k];return}}catch(e){}
+  try{var o=JSON.parse(localStorage.getItem('meditation.days.v1')||'[]');if(Array.isArray(o))S.sessions=o.map(function(d){return{d:d,min:0}})}catch(e){}
+}
+function save(){try{localStorage.setItem(KEY,JSON.stringify({sessions:S.sessions.slice(-800),moods:S.moods.slice(-60),stress:S.stress,grat:S.grat,pomo:S.pomo,note:S.note,set:S.set}))}catch(e){}}
+function esc(t){return String(t).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;')}
+function dk(d){return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')}
+function daysSet(){var s={};S.sessions.forEach(function(x){s[x.d]=(s[x.d]||0)+(x.min||0);if(!(x.d in s))s[x.d]=0});return s}
+function streak(){var s=daysSet(),d=new Date(),n=0;if(!(dk(d) in s))d.setDate(d.getDate()-1);while(dk(d) in s){n++;d.setDate(d.getDate()-1)}return n}
+function longest(){var ks=Object.keys(daysSet()).sort(),best=0,run=0,prev=null;ks.forEach(function(k){var d=new Date(k+'T12:00:00');if(prev&&Math.round((d-prev)/864e5)===1)run++;else run=1;if(run>best)best=run;prev=d});return best}
+function minsOn(k){return Math.round((daysSet()[k]||0)*10)/10}
+function render(){
+  var s=daysSet(),today=dk(new Date());
+  $('streak').textContent=streak();$('today').textContent=(today in s)?'Done today':'Not yet today';
+  var h='';for(var i=6;i>=0;i--){var d=new Date();d.setDate(d.getDate()-i);h+='<span class="dot'+((dk(d) in s)?' on':'')+'">'+'SMTWTFS'[d.getDay()]+'</span>'}
+  $('dots').innerHTML=h;
+  var g=S.set.goal,m=minsOn(today);$('goalBar').style.width=Math.min(100,m/g*100)+'%';
+  $('goalTxt').textContent=m+' of '+g+' minutes'+(m>=g?'. Goal reached.':'.');
+  var wk=0;for(i=0;i<7;i++){var dd=new Date();dd.setDate(dd.getDate()-i);wk+=minsOn(dk(dd))}
+  $('weekTxt').textContent=(Math.round(wk*10)/10)+' minutes in the last 7 days.';
+  $('streakTxt').textContent='Current: '+streak()+' days. Longest: '+longest()+' days.';
+  var mh=S.moods.slice(-8).reverse().map(function(x){return '<div><span>'+x.d+' ('+({breath:'breath',guided:'guided',dhikr:'dhikr'}[x.t]||x.t)+')</span><span>'+(x.b||'-')+' → '+(x.a||'-')+'</span></div>'}).join('');
+  var ch='',sv=[];for(i=6;i>=0;i--){var d2=new Date();d2.setDate(d2.getDate()-i);var v=S.stress[dk(d2)];if(v)sv.push(v);ch+='<div><i class="'+(v?'':'empty')+'" style="height:'+(v?v*18:3)+'px"></i>'+'SMTWTFS'[d2.getDay()]+(v?' '+v:'')+'</div>'}
+  $('stressChart').innerHTML=ch;$('stressTxt').textContent=sv.length?('Average '+(Math.round(sv.reduce(function(a,b){return a+b},0)/sv.length*10)/10)+' of 5. Lower is calmer.'):'No ratings yet. Rate your day on the Today page.';
+  var mc='';for(i=6;i>=0;i--){var d3=new Date();d3.setDate(d3.getDate()-i);var mv=minsOn(dk(d3));mc+='<div><i class="'+(mv?'':'empty')+'" style="height:'+(mv?Math.min(100,Math.round(mv*4)):3)+'px"></i>'+'SMTWTFS'[d3.getDay()]+(mv?' '+mv:'')+'</div>'}
+  $('minChart').innerHTML=mc;
+  var nk=Object.keys(S.note).filter(function(k){return S.note[k]}).sort().slice(-7).reverse();
+  $('noteHist').innerHTML=nk.length?nk.map(function(k){return '<div><span>'+k+'</span><span>'+esc(S.note[k])+'</span></div>'}).join(''):'<p class="note">No notes yet. Write a line from the Today page.</p>';
+  $('fInfo').textContent='Pomodoros today: '+(S.pomo[today]||0);
+  $('moodHist').innerHTML=mh||'<p class="note">No ratings yet. Rate before and after a session.</p>';
+}
+function record(min){S.sessions.push({d:dk(new Date()),min:Math.max(0.1,Math.round(min*10)/10)});save();render()}
+var SNDS=[['off','Off'],['rain','Rain'],['waves','Waves'],['wind','Wind'],['white','White noise'],['night','Night'],['fire','Fireplace']];
+// ---- audio
+var ctx=null,bgNodes=null,bgMaster=null;
+function audio(){try{var AC=window.AudioContext||window.webkitAudioContext;ctx=ctx||new AC();if(ctx.state==='suspended')ctx.resume()}catch(e){}return ctx}
+var BELLS={soft:[[528,.35,4],[1056,.12,4],[1584,.06,3]],bowl:[[196,.4,7],[392,.2,6],[588,.12,5],[1099,.05,4]],chime:[[880,.28,2.2],[1320,.2,2],[1760,.1,1.5],[2640,.05,1]]};
+function bell(name){audio();if(!ctx)return;var t=ctx.currentTime;(BELLS[name||S.set.bell]||BELLS.soft).forEach(function(p){var o=ctx.createOscillator(),v=ctx.createGain();o.type='sine';o.frequency.value=p[0];v.gain.setValueAtTime(0,t);v.gain.linearRampToValueAtTime(p[1],t+.02);v.gain.exponentialRampToValueAtTime(.0001,t+p[2]);o.connect(v);v.connect(ctx.destination);o.start(t);o.stop(t+p[2]+.1)})}
+function noiseBuf(){var n=ctx.sampleRate*2,b=ctx.createBuffer(1,n,ctx.sampleRate),d=b.getChannelData(0);for(var i=0;i<n;i++)d[i]=Math.random()*2-1;return b}
+function genBuf(sec,fn){var sr=ctx.sampleRate,n=Math.floor(sr*sec),b=ctx.createBuffer(1,n,sr),d=b.getChannelData(0);fn(d,sr,n);var f=Math.floor(sr*.05);for(var i=0;i<f;i++){d[i]*=i/f;d[n-1-i]*=i/f}return b}
+function nightBuf(){return genBuf(10,function(d,sr,n){
+  for(var i=0;i<n;i++)d[i]=(Math.random()*2-1)*.008;
+  [{f:4300,off:0},{f:3600,off:.7}].forEach(function(v){var t=Math.floor(v.off*sr);
+    while(t<n-sr*.1){var len=Math.floor(sr*(.18+Math.random()*.12)),pulse=Math.floor(sr*.018),gap=Math.floor(sr*.012);
+      for(var p=0;p+gap<len;p+=pulse+gap)for(var j=0;j<pulse&&t+p+j<n;j++){var e=Math.sin(Math.PI*j/pulse);d[t+p+j]+=Math.sin(2*Math.PI*v.f*(p+j)/sr)*.05*e}
+      t+=len+Math.floor(sr*(.3+Math.random()*.8))}})})}
+function fireBuf(){return genBuf(8,function(d,sr,n){
+  var l=0,i;
+  for(i=0;i<n;i++){var w=Math.random()*2-1;l=(l+.02*w)/1.02;d[i]=l*2.2}
+  var t=Math.floor(sr*.1);
+  while(t<n-sr*.05){var len=Math.floor(sr*(.008+Math.random()*.03)),a=.15+Math.random()*.35;
+    for(i=0;i<len&&t+i<n;i++)d[t+i]+=(Math.random()*2-1)*a*Math.exp(-i/(len*.3));
+    t+=Math.floor(sr*(.05+Math.random()*.35))}})}
+function bgStart(force){bgStop();var snd=force||S.set.sound;if(snd==='off')return;audio();if(!ctx)return;
+  var src=ctx.createBufferSource();src.loop=true;var g=ctx.createGain(),nodes=[src,g],filt=null;
+  if(snd==='night'){src.buffer=nightBuf();g.gain.value=.9}
+  else if(snd==='fire'){src.buffer=fireBuf();g.gain.value=.9}
+  else{src.buffer=noiseBuf();filt=ctx.createBiquadFilter();nodes.push(filt);src.connect(filt);filt.connect(g);
+    if(snd==='rain'){filt.type='highpass';filt.frequency.value=1200;g.gain.value=.05}
+    else if(snd==='white'){filt.type='lowpass';filt.frequency.value=9000;g.gain.value=.045}
+    else if(snd==='wind'){filt.type='bandpass';filt.frequency.value=400;filt.Q.value=.6;g.gain.value=.3}
+    else{filt.type='lowpass';filt.frequency.value=500;g.gain.value=.12}
+    if(snd==='waves'||snd==='wind'){var l=ctx.createOscillator(),lg=ctx.createGain();l.frequency.value=.1;lg.gain.value=.1;l.connect(lg);lg.connect(g.gain);l.start();nodes.push(l)}}
+  if(!filt)src.connect(g);
+  bgMaster=ctx.createGain();bgMaster.gain.value=1;g.connect(bgMaster);bgMaster.connect(ctx.destination);src.start();bgNodes=nodes}
+function bgStop(){if(bgNodes){bgNodes.forEach(function(n){try{n.stop&&n.stop()}catch(e){}});bgNodes=null}}
+var lock=null;
+function wake(){try{if(navigator.wakeLock)navigator.wakeLock.request('screen').then(function(l){lock=l}).catch(function(){})}catch(e){}}
+function unwake(){try{if(lock){lock.release();lock=null}}catch(e){}}
+// ---- mood
+var moodNow={b:null};
+function moodRow(id,cb){var el=$(id),h='';for(var i=1;i<=5;i++)h+='<button data-v="'+i+'">'+i+'</button>';el.innerHTML=h;el.onclick=function(e){var b=e.target.closest('button');if(!b)return;var v=+b.dataset.v;[].forEach.call(el.children,function(c){c.classList.toggle('on',c===b)});cb(v)}}
+function clearMood(id){[].forEach.call($(id).children,function(c){c.classList.remove('on')});moodNow.b=null}
+function afterMood(type){var el=$('done');el.innerHTML='Well done. How do you feel now?<div class="mood" style="margin-top:10px" id="mAfter"></div>';
+  el.classList.remove('hide');moodRow('mAfter',function(v){S.moods.push({d:dk(new Date()),t:type,b:moodNow.b,a:v});save();render();el.textContent='Saved. Well done.'})}
+function clearDone(){$('done').classList.add('hide')}
+// ---- session engine
+var run=null;
+function Run(type,steps,onStop){this.type=type;this.steps=steps;this.i=0;this.t0=Date.now();this.onStop=onStop;this.timer=null;this.midDone=false;
+  this.total=steps.reduce(function(a,s){return a+s.secs},0);this.acc=0}
+function startRun(type,steps,ui){
+  clearDone();audio();wake();bgStart();
+  var r=run=new Run(type,steps),pre=true;
+  ui.setBtn(true);
+  var cd=10;ui.say('Get ready',cd+' seconds. Sit comfortably.');
+  var cdt=setInterval(function(){cd--;if(cd<=0){clearInterval(cdt);go()}else ui.say('Get ready',cd+' seconds. Sit comfortably.')},1000*(fast?.1:1));
+  r.cdt=cdt;
+  function go(){if(run!==r)return;bell();r.t0=Date.now();step()}
+  function step(){if(run!==r)return;
+    if(r.i>=r.steps.length){finish();return}
+    var s=r.steps[r.i];ui.step(s,r);
+    if(!r.midDone&&r.total>=60&&r.acc>=r.total/2){r.midDone=true;bell('chime')}
+    r.timer=setTimeout(function(){r.acc+=s.secs;r.i++;step()},s.secs*1000*(fast?.1:1))}
+  function finish(){var el=(Date.now()-r.t0)/60000;if(fast)el*=10;stop(true);bell();record(el);afterMood(type)}
+  r.stop=stop;
+  function stop(ok){clearInterval(r.cdt);clearTimeout(r.timer);run=null;bgStop();unwake();ui.reset(ok)}
+}
+function stopRun(){if(run)run.stop(false)}
+// ---- breathing
+var PATTERNS={'4-4-6':{n:'Calm 4-4-6',s:[['Breathe in',4,1],['Hold',4,1],['Breathe out',6,.55]]},
+ '478':{n:'Sleep 4-7-8',s:[['Breathe in',4,1],['Hold',7,1],['Breathe out',8,.55]]},
+ 'box':{n:'Focus box 4-4-4-4',s:[['Breathe in',4,1],['Hold',4,1],['Breathe out',4,.55],['Hold',4,.55]]},
+ '55':{n:'Slow 5-5',s:[['Breathe in',5,1],['Breathe out',5,.55]]}};
+var bp='4-4-6',br=6;
+function chips(id,items,cur,cb){var el=$(id);el.innerHTML=items.map(function(x){return '<button class="chip'+(x[0]==cur?' on':'')+'" data-v="'+x[0]+'">'+x[1]+'</button>'}).join('');el.onclick=function(e){var b=e.target.closest('button');if(!b||b.disabled)return;cb(b.dataset.v);[].forEach.call(el.children,function(c){c.classList.toggle('on',c===b)})}}
+function lock_(id,on){[].forEach.call($(id).children,function(c){c.disabled=on;c.style.opacity=on?.45:1})}
+function bInfo(){var p=PATTERNS[bp],per=p.s.reduce(function(a,x){return a+x[1]},0);$('cyc').textContent=p.n+', '+br+' rounds, about '+Math.max(1,Math.round(per*br/60*10)/10)+' min.'}
+chips('patterns',Object.keys(PATTERNS).map(function(k){return[k,PATTERNS[k].n]}),bp,function(v){bp=v;bInfo()});
+chips('rounds',[[4,'4 rounds'],[6,'6 rounds'],[8,'8 rounds'],[12,'12 rounds']],br,function(v){br=+v;bInfo()});
+moodRow('moodBefore',function(v){moodNow.b=v});bInfo();
+var orb=$('orb');
+var bUI={setBtn:function(on){$('goB').textContent=on?'Stop':'Begin';$('goB').classList.toggle('alt',on);lock_('patterns',on);lock_('rounds',on)},
+ say:function(a,b){$('phase').textContent=a;$('cyc').textContent=b;orb.style.transitionDuration='.6s';orb.style.transform='scale(.55)'},
+ step:function(s,r){$('phase').textContent=s[0];$('cyc').textContent=(s.round?'Round '+s.round+' of '+br:'');orb.style.transitionDuration=(s.hold?0:s.secs)+'s';orb.style.transform='scale('+s.sc+')'},
+ reset:function(){$('goB').textContent='Begin';$('goB').classList.remove('alt');lock_('patterns',false);lock_('rounds',false);$('phase').textContent='Ready';orb.style.transitionDuration='.6s';orb.style.transform='scale(.55)';bInfo()}};
+$('goB').onclick=function(){
+  if(run){stopRun();return}
+  var steps=[],p=PATTERNS[bp];
+  for(var r=1;r<=br;r++)p.s.forEach(function(x){steps.push({secs:x[1],text:x[0],sc:x[2],hold:x[0]==='Hold',round:r,0:x[0]})});
+  steps.forEach(function(s){s[0]=s.text});
+  startRun('breath',steps,bUI)};
+// ---- guided
+var GUIDED={body:{n:'Body scan',l:['Sit or lie down. Let your shoulders drop.','Feel your feet. Let them be heavy.','Feel your legs. Let them soften.','Feel your belly rise and fall.','Feel your chest. Nothing to fix.','Relax your hands and arms.','Relax your neck, jaw and eyes.','Rest. Just breathing.']},
+ thanks:{n:'Gratitude',l:['Breathe slowly.','Think of one thing that went well today.','Think of one person who helped you.','Think of one small comfort you have.','Say in your heart: الحمد لله','Let that feeling fill your chest.','Take one last slow breath.']},
+ calm3:{n:'3 min calm (after shift)',l:[['Sit down. Put the shift down.',15],['Breathe in slowly through the nose.',15],['Breathe out longer than you breathe in.',15],['Drop your shoulders. Unclench your jaw.',15],['Notice what your hands feel.',15],['Let the noise of the day get quieter.',15],['Whatever happened, it is over for now.',15],['Breathe in. Breathe out.',15],['Feel your feet on the floor.',15],['Think of the next small good thing.',15],['One more slow breath.',15],['You are done. Carry this calm with you.',15]]},
+ pmr:{n:'Muscle relaxation',l:[['Sit or lie down. Breathe slowly.',10],['Hands: make tight fists.',5],['Release. Let them open.',10],['Arms: tighten your biceps.',5],['Release. Let them fall heavy.',10],['Shoulders: lift them to your ears.',5],['Release. Let them drop.',10],['Face: scrunch eyes and jaw.',5],['Release. Soften your face.',10],['Chest and back: pull shoulder blades together.',5],['Release.',10],['Belly: tighten it.',5],['Release. Breathe into the belly.',10],['Legs: tighten thighs and calves.',5],['Release. Let them go heavy.',10],['Feet: curl your toes.',5],['Release. Feel the whole body loose.',12]]},
+ night:{n:'End of day',l:['Put the day down. Breathe slowly.','أستغفر الله','Let go of one worry from today.','أستغفر الله وأتوب إليه','Forgive yourself and others.','سبحان الله وبحمده','لا حول ولا قوة إلا بالله','Rest. You did enough today.']},
+'54321':{n:'Grounding 5-4-3-2-1',l:[['Sit comfortably and breathe slowly.',10],['Look around and name five things you can see.',20],['Notice four things you can touch or feel.',20],['Listen for three sounds around you right now.',20],['Notice two smells you can sense.',15],['Notice one taste.',10],['One slow deep breath. You are here, and you are okay.',10]]},
+'imagery':{n:'Calm place',l:['Close your eyes and breathe slowly.','Picture a place you love, where you feel safe.','Look at its colours around you.','Listen to its calm sounds.','Feel its breeze on your face.','Take a deep breath and smell its air.','Walk through it slowly, step by step.','Every worry stays outside this place.','Stay here a few moments, just breathing.','Take this calm with you and come back slowly.']},
+'stretch':{n:'Simple stretch',l:[['Sit tall and breathe slowly.',10],['Tilt your head to the right, slowly.',8],['Then to the left, slowly.',8],['Roll your shoulders back five times.',12],['Then forward five times.',12],['Reach both arms up and stretch.',10],['Lower them slowly as you breathe out.',8],['Twist your torso gently to the right.',8],['Then gently to the left.',8],['Make fists, then open your hands wide.',8],['Shake your hands and legs loosely.',8],['One last deep breath. Done.',8]]}};
+var gk='body';
+var gChips=function(){chips('gList',Object.keys(GUIDED).map(function(k){return[k,GUIDED[k].n]}),gk,function(v){gk=v;gInfo()})};gChips();
+function gInfo(){$('gText').textContent=GUIDED[gk].n;var secs=GUIDED[gk].l.reduce(function(a,t){return a+(typeof t==='string'?14:t[1])},0);$('gSub').textContent=GUIDED[gk].l.length+' steps, about '+Math.max(1,Math.round(secs/60*10)/10)+' min.'}
+gInfo();moodRow('moodBefore2',function(v){moodNow.b=v});
+var gUI={setBtn:function(on){$('goG').textContent=on?'Stop':'Begin';$('goG').classList.toggle('alt',on);lock_('gList',on)},
+ say:function(a,b){$('gText').textContent=a;$('gSub').textContent=b},
+ step:function(s){$('gText').textContent=s.text;$('gSub').textContent=''},
+ reset:function(){$('goG').textContent='Begin';$('goG').classList.remove('alt');lock_('gList',false);gInfo()}};
+$('goG').onclick=function(){if(run){stopRun();return}
+  startRun('guided',GUIDED[gk].l.map(function(t){return typeof t==='string'?{secs:14,text:t}:{secs:t[1],text:t[0]}}),gUI)};
+// ---- dhikr
+var PH=[['SubhanAllah','سبحان الله'],['Alhamdulillah','الحمد لله'],['Allahu Akbar','الله أكبر'],['Astaghfirullah','أستغفر الله'],['La ilaha illa Allah','لا إله إلا الله'],['Salawat','اللهم صل على محمد'],['La hawla wala quwwata','لا حول ولا قوة إلا بالله'],['Hasbunallah','حسبنا الله ونعم الوكيل']],dp=0,dt=33,dc=0,dstart=0;
+chips('dPhrases',PH.map(function(p,i){return[i,p[0]]}),0,function(v){dp=+v;dReset()});
+chips('dTargets',[[33,'33'],[99,'99'],[100,'100'],[1000,'1000'],[0,'Free']],33,function(v){dt=+v;dReset()});
+function dShow(){$('dAr').textContent=PH[dp][1];$('tap').textContent=dc}
+function dReset(){dc=0;dstart=0;dShow();$('dNote').textContent='Tap once for each dhikr, slowly, breathing calmly.';clearDone()}
+$('tap').onclick=function(){audio();if(!dc)dstart=Date.now();dc++;dShow();if(navigator.vibrate)try{navigator.vibrate(8)}catch(e){}
+  if(dt&&dc===dt){bell();var el=(Date.now()-dstart)/60000;record(Math.max(el,.3));$('dNote').textContent=dt+' done. Well done.';afterMood('dhikr')}};
+$('dReset').onclick=dReset;dShow();
+// ---- settings
+function applyTheme(){var C={pink:['#ff4d97','#ff7ab2','#7a1a47','#5c1236','#3f0a24'],rose:['#ff6b6b','#ff9a9a','#7a2230','#5c1522','#3f0c16'],purple:['#c77dff','#ddb0ff','#4d1f7a','#36125c','#240a3f'],plum:['#e86fb8','#f5a3d6','#5a1a52','#42113c','#2c0a28']}[S.set.color]||[];
+  var r=document.documentElement.style;r.setProperty('--a',C[0]);r.setProperty('--a2',C[1]);r.setProperty('--bg1',C[2]);r.setProperty('--bg2',C[3]);r.setProperty('--bg3',C[4]);
+  document.body.classList.toggle('large',!!S.set.large);$('bigBtn').textContent=S.set.large?'On':'Off';$('bigBtn').classList.toggle('on',!!S.set.large)}
+function settingsUI(){
+  chips('bells',[['soft','Soft bell'],['bowl','Bowl'],['chime','Chime']],S.set.bell,function(v){S.set.bell=v;save();bell()});
+  chips('sounds',SNDS,S.set.sound,function(v){S.set.sound=v;save()});
+  chips('goals',[[5,'5 min'],[10,'10 min'],[15,'15 min'],[20,'20 min']],S.set.goal,function(v){S.set.goal=+v;save();render()});
+  chips('colors',[['pink','Pink'],['rose','Rose'],['purple','Purple'],['plum','Plum']],S.set.color,function(v){S.set.color=v;save();applyTheme()})}
+$('testBell').onclick=function(){bell()};
+$('bigBtn').onclick=function(){S.set.large=!S.set.large;save();applyTheme()};
+// ---- today: quote, stress, gratitude
+var Q=[
+['أَلَا بِذِكْرِ اللَّهِ تَطْمَئِنُّ الْقُلُوبُ','Surely in the remembrance of Allah hearts find rest.','Ar-Ra’d 13:28'],
+['فَإِنَّ مَعَ الْعُسْرِ يُسْرًا','Indeed, with hardship comes ease.','Ash-Sharh 94:5'],
+['وَمَن يَتَوَكَّلْ عَلَى اللَّهِ فَهُوَ حَسْبُهُ','Whoever relies on Allah, He is enough for him.','At-Talaq 65:3'],
+['لَا يُكَلِّفُ اللَّهُ نَفْسًا إِلَّا وُسْعَهَا','Allah does not burden a soul beyond what it can bear.','Al-Baqarah 2:286'],
+['إِنَّ اللَّهَ مَعَ الصَّابِرِينَ','Indeed, Allah is with the patient.','Al-Baqarah 2:153'],
+['رَبِّ اشْرَحْ لِي صَدْرِي وَيَسِّرْ لِي أَمْرِي','My Lord, expand my chest and ease my task for me.','Ta-Ha 20:25-26'],
+['حَسْبُنَا اللَّهُ وَنِعْمَ الْوَكِيلُ','Allah is sufficient for us, and He is the best disposer of affairs.','Al Imran 3:173'],
+['فَاذْكُرُونِي أَذْكُرْكُمْ','So remember Me, and I will remember you.','Al-Baqarah 2:152'],
+['وَلَسَوْفَ يُعْطِيكَ رَبُّكَ فَتَرْضَىٰ','And your Lord is going to give you, and you will be satisfied.','Ad-Duha 93:5'],
+['لَئِن شَكَرْتُمْ لَأَزِيدَنَّكُمْ','If you are grateful, I will surely increase you.','Ibrahim 14:7'],
+['وَهُوَ مَعَكُمْ أَيْنَ مَا كُنتُمْ','And He is with you wherever you are.','Al-Hadid 57:4'],
+['وَقُل رَّبِّ زِدْنِي عِلْمًا','And say: My Lord, increase me in knowledge.','Ta-Ha 20:114'],
+['اللَّهُمَّ إِنِّي أَعُوذُ بِكَ مِنَ الْهَمِّ وَالْحَزَنِ','O Allah, I seek refuge in You from worry and sadness.','Dua, Sahih al-Bukhari'],
+['لَا حَوْلَ وَلَا قُوَّةَ إِلَّا بِاللَّهِ','There is no power and no strength except with Allah.','Sahih al-Bukhari and Sahih Muslim']];
+var qn=Math.floor((Date.now()-new Date().getTimezoneOffset()*60000)/864e5);
+function quote(){var q=Q[qn%Q.length];$('quote').innerHTML='<div class="ar">'+q[0]+'</div><div>'+q[1]+'</div><p class="note" style="margin-top:6px">'+q[2]+'</p>'}
+$('quote').onclick=function(){qn++;quote()}
+moodRow('stressRow',function(v){S.stress[dk(new Date())]=v;save();render();$('gNote').textContent='Day rating saved.'});
+function stressShow(){var v=S.stress[dk(new Date())];[].forEach.call($('stressRow').children,function(c){c.classList.toggle('on',+c.dataset.v===v)})}
+['g0','g1','g2'].forEach(function(id,i){$(id).oninput=function(){var k=dk(new Date());var a=S.grat[k]||['','',''];a[i]=$(id).value;S.grat[k]=a;save();$('gNote').textContent='Saved on this phone only.'}});
+function gratShow(){var a=S.grat[dk(new Date())]||['','',''];['g0','g1','g2'].forEach(function(id,i){$(id).value=a[i]||''});$('noteIn').value=S.note[dk(new Date())]||''}
+$('noteIn').oninput=function(){S.note[dk(new Date())]=this.value;save()}
+// ---- sleep mode
+var sleepLen=30,sleepSnd='rain',sl=null;
+chips('sleepLen',[[15,'15 min'],[30,'30 min'],[45,'45 min'],[60,'60 min']],sleepLen,function(v){sleepLen=+v});
+chips('sleepSnd',SNDS.slice(1),sleepSnd,function(v){sleepSnd=v});
+function sleepStop(done){if(!sl)return;var el=(Date.now()-sl.t0)/60000;if(fast)el*=60;clearTimeout(sl.t);clearInterval(sl.iv);sl=null;bgStop();unwake();$('sleepOv').classList.add('hide');if(el>=1)record(el);if(done){}}
+$('goS').onclick=function(){audio();clearDone();bgStart(sleepSnd);if(!bgMaster)return;wake();
+  var total=sleepLen*60*(fast?1/60:1),t0=Date.now();
+  sl={t0:t0};$('sleepOv').classList.remove('hide');
+  sl.iv=setInterval(function(){var f=1-(Date.now()-t0)/1000/total;if(bgMaster)bgMaster.gain.value=Math.max(0,f*f)},500);
+  sl.t=setTimeout(function(){sleepStop(true)},total*1000)};
+$('sleepOv').onclick=function(){sleepStop(false)};
+// ---- focus (pomodoro)
+var FW=25,FB=5,fs=null,fphase='work',FSC=fast?1/60:1;
+function fmtC(sec){sec=Math.max(0,Math.round(sec));return String(Math.floor(sec/60)).padStart(2,'0')+':'+String(sec%60).padStart(2,'0')}
+function fIdle(){$('fClock').textContent=fmtC(FW*60);$('fMode').textContent='Focus '+FW+' min, break '+FB+' min';$('goF').textContent='Start focus';$('goF').classList.remove('alt')}
+function fStop(){if(fs){clearInterval(fs.iv);fs=null}unwake();fIdle()}
+function fRun(phase){fphase=phase;audio();wake();var secs=(phase==='work'?FW:FB)*60*FSC,end=Date.now()+secs*1000;
+  $('fMode').textContent=phase==='work'?'Focus. One thing only.':'Break. Stand up, stretch, drink water.';
+  $('goF').textContent='Stop';$('goF').classList.add('alt');
+  if(fs)clearInterval(fs.iv);
+  fs={iv:setInterval(function(){var r=(end-Date.now())/1000;$('fClock').textContent=fmtC(r/FSC);
+    if(r<=0){clearInterval(fs.iv);fs=null;bell(phase==='work'?'bowl':'chime');
+      if(phase==='work'){var k=dk(new Date());S.pomo[k]=(S.pomo[k]||0)+1;record(FW);fRun('break')}
+      else{unwake();fIdle();$('fMode').textContent='Break over. Ready for another?'}}},250)};
+  $('fClock').textContent=fmtC((phase==='work'?FW:FB)*60)}
+$('goF').onclick=function(){if(fs){fStop();return}clearDone();fRun('work')};
+$('fSkip').onclick=function(){fStop()};fIdle();
+// ---- adhkar
+var ADHKAR={s:[
+['آية الكرسي: اللَّهُ لَا إِلَهَ إِلَّا هُوَ الْحَيُّ الْقَيُّومُ، لَا تَأْخُذُهُ سِنَةٌ وَلَا نَوْمٌ، لَهُ مَا فِي السَّمَاوَاتِ وَمَا فِي الْأَرْضِ، مَنْ ذَا الَّذِي يَشْفَعُ عِنْدَهُ إِلَّا بِإِذْنِهِ، يَعْلَمُ مَا بَيْنَ أَيْدِيهِمْ وَمَا خَلْفَهُمْ، وَلَا يُحِيطُونَ بِشَيْءٍ مِنْ عِلْمِهِ إِلَّا بِمَا شَاءَ، وَسِعَ كُرْسِيُّهُ السَّمَاوَاتِ وَالْأَرْضَ، وَلَا يَئُودُهُ حِفْظُهُمَا، وَهُوَ الْعَلِيُّ الْعَظِيمُ',1],
+['قُلْ هُوَ اللَّهُ أَحَدٌ (الإخلاص) وَالْمُعَوِّذَتَانِ (الفلق والناس)',3],
+['اللَّهُمَّ بِكَ أَصْبَحْنَا، وَبِكَ أَمْسَيْنَا، وَبِكَ نَحْيَا، وَبِكَ نَمُوتُ، وَإِلَيْكَ النُّشُورُ',1],
+['سيد الاستغفار: اللَّهُمَّ أَنْتَ رَبِّي لَا إِلَهَ إِلَّا أَنْتَ، خَلَقْتَنِي وَأَنَا عَبْدُكَ، وَأَنَا عَلَى عَهْدِكَ وَوَعْدِكَ مَا اسْتَطَعْتُ، أَعُوذُ بِكَ مِنْ شَرِّ مَا صَنَعْتُ، أَبُوءُ لَكَ بِنِعْمَتِكَ عَلَيَّ، وَأَبُوءُ بِذَنْبِي فَاغْفِرْ لِي، فَإِنَّهُ لَا يَغْفِرُ الذُّنُوبَ إِلَّا أَنْتَ',1],
+['بِسْمِ اللَّهِ الَّذِي لَا يَضُرُّ مَعَ اسْمِهِ شَيْءٌ فِي الْأَرْضِ وَلَا فِي السَّمَاءِ وَهُوَ السَّمِيعُ الْعَلِيمُ',3],
+['رَضِيتُ بِاللَّهِ رَبًّا، وَبِالْإِسْلَامِ دِينًا، وَبِمُحَمَّدٍ صَلَّى اللَّهُ عَلَيْهِ وَسَلَّمَ نَبِيًّا',3],
+['سُبْحَانَ اللَّهِ وَبِحَمْدِهِ',100],
+['أَسْتَغْفِرُ اللَّهَ',100]],
+m:[
+['آية الكرسي: اللَّهُ لَا إِلَهَ إِلَّا هُوَ الْحَيُّ الْقَيُّومُ، لَا تَأْخُذُهُ سِنَةٌ وَلَا نَوْمٌ، لَهُ مَا فِي السَّمَاوَاتِ وَمَا فِي الْأَرْضِ، مَنْ ذَا الَّذِي يَشْفَعُ عِنْدَهُ إِلَّا بِإِذْنِهِ، يَعْلَمُ مَا بَيْنَ أَيْدِيهِمْ وَمَا خَلْفَهُمْ، وَلَا يُحِيطُونَ بِشَيْءٍ مِنْ عِلْمِهِ إِلَّا بِمَا شَاءَ، وَسِعَ كُرْسِيُّهُ السَّمَاوَاتِ وَالْأَرْضَ، وَلَا يَئُودُهُ حِفْظُهُمَا، وَهُوَ الْعَلِيُّ الْعَظِيمُ',1],
+['قُلْ هُوَ اللَّهُ أَحَدٌ (الإخلاص) وَالْمُعَوِّذَتَانِ (الفلق والناس)',3],
+['اللَّهُمَّ بِكَ أَمْسَيْنَا، وَبِكَ أَصْبَحْنَا، وَبِكَ نَحْيَا، وَبِكَ نَمُوتُ، وَإِلَيْكَ الْمَصِيرُ',1],
+['سيد الاستغفار: اللَّهُمَّ أَنْتَ رَبِّي لَا إِلَهَ إِلَّا أَنْتَ، خَلَقْتَنِي وَأَنَا عَبْدُكَ، وَأَنَا عَلَى عَهْدِكَ وَوَعْدِكَ مَا اسْتَطَعْتُ، أَعُوذُ بِكَ مِنْ شَرِّ مَا صَنَعْتُ، أَبُوءُ لَكَ بِنِعْمَتِكَ عَلَيَّ، وَأَبُوءُ بِذَنْبِي فَاغْفِرْ لِي، فَإِنَّهُ لَا يَغْفِرُ الذُّنُوبَ إِلَّا أَنْتَ',1],
+['بِسْمِ اللَّهِ الَّذِي لَا يَضُرُّ مَعَ اسْمِهِ شَيْءٌ فِي الْأَرْضِ وَلَا فِي السَّمَاءِ وَهُوَ السَّمِيعُ الْعَلِيمُ',3],
+['أَعُوذُ بِكَلِمَاتِ اللَّهِ التَّامَّاتِ مِنْ شَرِّ مَا خَلَقَ',3],
+['سُبْحَانَ اللَّهِ وَبِحَمْدِهِ',100],
+['أَسْتَغْفِرُ اللَّهَ',100],
+['اللَّهُمَّ صَلِّ وَسَلِّمْ عَلَى نَبِيِّنَا مُحَمَّدٍ',10]]};
+var ak='s';chips('aChips',[['s','Morning'],['m','Evening']],'s',function(v){ak=v;aShow()});
+function aShow(){$('aList').innerHTML=ADHKAR[ak].map(function(a){return '<div class="card"><div class="ar" style="font-size:19px;line-height:1.9;text-align:right">'+a[0]+'</div><p class="note" style="margin-top:8px">'+(a[1]>1?'Recite '+a[1]+' times':'Recite once')+'</p></div>'}).join('')}
+// ---- nav
+var VIEWS=[['today','Today'],['practice','Practice'],['sleep','Sleep'],['focus','Focus'],['tansh','Tansh'],['more','More']];
+var sub={practice:'breathe',more:'progress'};
+function setSubChips(id,items,key){var el=$(id);el.innerHTML=items.map(function(x){return '<button class="chip'+(sub[key]===x[0]?' on':'')+'" data-v="'+x[0]+'">'+x[1]+'</button>'}).join('');el.onclick=function(e){var b=e.target.closest('button');if(!b)return;stopAll();sub[key]=b.dataset.v;vis()}}
+setSubChips('pChips',[['breathe','Breathe'],['guided','Guided'],['dhikr','Dhikr']],'practice');
+setSubChips('mChips',[['progress','Progress'],['adhkar','Adhkar'],['settings','Settings']],'more');
+var cur='today';
+function stopAll(){stopRun();sleepStop(false);fStop();clearDone()}
+function vis(){var on={};
+  if(cur==='today'){on.streakCard=1;on['v-today']=1}
+  if(cur==='practice'){on.pChips=1;on['v-'+sub.practice]=1}
+  if(cur==='sleep')on['v-sleep']=1;
+  if(cur==='focus')on['v-focus']=1;
+  if(cur==='tansh')on['v-tansh']=1;
+  if(cur==='more'){on.mChips=1;on['v-'+sub.more]=1}
+  ['streakCard','v-today','pChips','v-breathe','v-guided','v-dhikr','v-sleep','v-focus','mChips','v-progress','v-adhkar','v-settings','v-tansh'].forEach(function(id){$(id).classList.toggle('hide',!on[id])});
+  [].forEach.call($('pChips').children,function(c){c.classList.toggle('on',c.dataset.v===sub.practice)});
+  [].forEach.call($('mChips').children,function(c){c.classList.toggle('on',c.dataset.v===sub.more)});
+  [].forEach.call($('nav').children,function(b){b.classList.toggle('on',b.dataset.v===cur)});render();stressShow();gratShow()}
+$('nav').innerHTML=VIEWS.map(function(v){return '<button data-v="'+v[0]+'">'+v[1]+'</button>'}).join('');
+function show(v){stopAll();cur=v;vis()}
+$('nav').onclick=function(e){var b=e.target.closest('button');if(b)show(b.dataset.v)};
+$('qCalm').onclick=function(){stopAll();cur='practice';sub.practice='guided';gk='calm3';gChips();gInfo();vis()};
+$('qSleep').onclick=function(){show('sleep')};
+document.addEventListener('visibilitychange',function(){if(!document.hidden&&run)wake()});
+load();settingsUI();applyTheme();quote();aShow();(function(){var h=location.hash.slice(1).split('/');if(h[0]&&VIEWS.some(function(v){return v[0]===h[0]})){cur=h[0];if(h[1]){if(cur==='practice')sub.practice=h[1];if(cur==='more')sub.more=h[1]}if(h[2]){gk=h[2];gChips();gInfo()}vis()}else show('today')})();
+})();
+</script>
+</body>
+</html>
