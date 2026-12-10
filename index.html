@@ -38,6 +38,18 @@ button{font:inherit;cursor:pointer;color:inherit}
 .orb{width:100%;height:100%;border-radius:50%;background:radial-gradient(circle at 35% 30%,#ffd1e3,var(--a) 45%,color-mix(in srgb,var(--a) 60%,#000) 100%);box-shadow:0 0 60px color-mix(in srgb,var(--a) 45%,transparent);transition:transform .6s ease-in-out;transform:scale(.55)}
 .orb.pulse{animation:pulse 10s ease-in-out infinite}
 @keyframes pulse{0%{transform:scale(.55)}40%{transform:scale(1)}100%{transform:scale(.55)}}
+@keyframes sway{0%,100%{transform:rotate(-3.5deg)}50%{transform:rotate(3.5deg)}}
+@keyframes wave{0%,100%{transform:rotate(8deg)}50%{transform:rotate(-24deg)}}
+@keyframes tilt{0%,100%{transform:rotate(-5deg)}50%{transform:rotate(5deg)}}
+@keyframes gleam{0%,78%{transform:translateX(0);opacity:0}82%{opacity:.9}92%{transform:translateX(50px);opacity:.9}96%,100%{transform:translateX(56px);opacity:0}}
+@keyframes flyaway{0%{transform:translate(0,0) rotate(0);opacity:0}6%{opacity:1}70%{opacity:1}100%{transform:translate(-190px,-85px) rotate(-14deg);opacity:0}}
+@keyframes flap{0%,100%{transform:scaleY(1)}50%{transform:scaleY(.4)}}
+.tguy{animation:sway 3.4s ease-in-out infinite;transform-origin:100px 232px}
+.tarm{animation:wave 1.3s ease-in-out infinite;transform-origin:134px 146px}
+.thead{animation:tilt 4.2s ease-in-out infinite;transform-origin:100px 118px}
+.tgleam{animation:gleam 4.2s linear infinite}
+.tfly{animation:flyaway 5.5s ease-in infinite}
+.tflap{animation:flap .5s ease-in-out infinite;transform-origin:10px 0}
 .big{font-size:32px;font-weight:500;color:#fff;line-height:1.25;min-height:40px}
 body.large .big{font-size:44px}
 .ar{font-size:30px;direction:rtl;color:#fff}
@@ -83,7 +95,6 @@ input.gr{width:100%;min-height:44px;margin:4px 0;border-radius:12px;border:1px s
 
   <div id="v-today" class="col">
     <div class="quote" id="quote"></div>
-    <div class="quote" style="padding:12px 16px"><div class="ar" style="font-size:21px">طنش تعش تنتعش، طنش تعيش تاكل قراقيش</div><p class="note" style="margin-top:4px">شعارك في الحياة</p></div>
     <div class="qrow">
       <button class="qb" id="qCalm">هدوء 3 دقائق<br><span class="note">بعد الشيفت</span></button>
       <button class="qb" id="qSleep">وضع النوم<br><span class="note">الصوت يخفت تدريجيا</span></button>
@@ -167,6 +178,41 @@ input.gr{width:100%;min-height:44px;margin:4px 0;border-radius:12px;border:1px s
     <div class="card"><h2>اللون</h2><div class="row" id="colors"></div></div>
     <div class="card"><label class="set"><span>خط كبير</span><button class="chip" id="bigBtn">إيقاف</button></label></div>
     <p class="note">كل شيء محفوظ على هذا الجهاز فقط.</p>
+  </section>
+
+  <section id="v-tansh" class="hide col">
+    <div class="card" style="text-align:center;padding:26px 16px">
+      <svg viewBox="0 0 200 250" style="width:min(66vw,240px)" role="img" aria-label="راجل طانش">
+        <ellipse cx="100" cy="232" rx="42" ry="7" style="fill:rgba(0,0,0,.25)"/>
+        <g class="tguy">
+          <rect x="84" y="202" width="13" height="26" rx="6" style="fill:#2c0719"/>
+          <rect x="104" y="202" width="13" height="26" rx="6" style="fill:#2c0719"/>
+          <path d="M72 138 q28 -14 56 0 l8 66 q-36 12 -72 0 z" style="fill:var(--a)"/>
+          <rect x="94" y="122" width="12" height="16" style="fill:#f2c99b"/>
+          <path d="M70 146 q-16 18 -8 42" style="stroke:#f2c99b;stroke-width:11;fill:none;stroke-linecap:round"/>
+          <g class="tarm">
+            <path d="M132 146 q24 -4 30 -36" style="stroke:#f2c99b;stroke-width:11;fill:none;stroke-linecap:round"/>
+            <circle cx="164" cy="104" r="9" style="fill:#f2c99b"/>
+            <path d="M158 96 l-3 -7 M163 94 l0 -8 M168 96 l3 -7" style="stroke:#f2c99b;stroke-width:3;fill:none;stroke-linecap:round"/>
+          </g>
+          <g class="thead">
+            <circle cx="100" cy="92" r="33" style="fill:#f2c99b"/>
+            <path d="M68 84 q4 -28 32 -28 q28 0 32 28 q-14 -12 -32 -12 q-18 0 -32 12z" style="fill:#3a2a20"/>
+            <rect x="71" y="83" width="25" height="14" rx="6" style="fill:#1d0a13"/>
+            <rect x="104" y="83" width="25" height="14" rx="6" style="fill:#1d0a13"/>
+            <rect x="95" y="88" width="10" height="4" style="fill:#1d0a13"/>
+            <g class="tgleam"><rect x="74" y="84" width="5" height="12" rx="2" style="fill:rgba(255,255,255,.85)"/></g>
+            <path d="M92 114 q16 8 24 -4" style="stroke:#a05a3a;stroke-width:3;fill:none;stroke-linecap:round"/>
+          </g>
+        </g>
+        <g transform="translate(172,70)"><g class="tfly"><g class="tflap">
+          <path d="M0 0 q5 -7 10 0 q5 -7 10 0" style="stroke:#ffe3ee;stroke-width:2.5;fill:none;stroke-linecap:round"/>
+        </g></g></g>
+      </svg>
+      <div class="ar" style="font-size:28px;margin-top:10px">طنش تعش تنتعش</div>
+      <div class="ar" style="font-size:28px">طنش تعيش تاكل قراقيش</div>
+      <p class="note" style="margin-top:10px">شعارك في الحياة</p>
+    </div>
   </section>
 
   <div class="done hide" id="done" role="status"></div>
@@ -413,7 +459,7 @@ m:[
 var ak='s';chips('aChips',[['s','أذكار الصباح'],['m','أذكار المساء']],'s',function(v){ak=v;aShow()});
 function aShow(){$('aList').innerHTML=ADHKAR[ak].map(function(a){return '<div class="card"><div class="ar" style="font-size:19px;line-height:1.9;text-align:right">'+a[0]+'</div><p class="note" style="margin-top:8px">'+(a[1]>1?'تقال '+a[1]+' مرة':'تقال مرة واحدة')+'</p></div>'}).join('')}
 // ---- nav
-var VIEWS=[['today','اليوم'],['practice','تمارين'],['sleep','النوم'],['focus','التركيز'],['more','المزيد']];
+var VIEWS=[['today','اليوم'],['practice','تمارين'],['sleep','النوم'],['focus','التركيز'],['tansh','طنش'],['more','المزيد']];
 var sub={practice:'breathe',more:'progress'};
 function setSubChips(id,items,key){var el=$(id);el.innerHTML=items.map(function(x){return '<button class="chip'+(sub[key]===x[0]?' on':'')+'" data-v="'+x[0]+'">'+x[1]+'</button>'}).join('');el.onclick=function(e){var b=e.target.closest('button');if(!b)return;stopAll();sub[key]=b.dataset.v;vis()}}
 setSubChips('pChips',[['breathe','تنفس'],['guided','جلسات'],['dhikr','ذكر']],'practice');
@@ -425,8 +471,9 @@ function vis(){var on={};
   if(cur==='practice'){on.pChips=1;on['v-'+sub.practice]=1}
   if(cur==='sleep')on['v-sleep']=1;
   if(cur==='focus')on['v-focus']=1;
+  if(cur==='tansh')on['v-tansh']=1;
   if(cur==='more'){on.mChips=1;on['v-'+sub.more]=1}
-  ['streakCard','v-today','pChips','v-breathe','v-guided','v-dhikr','v-sleep','v-focus','mChips','v-progress','v-adhkar','v-settings'].forEach(function(id){$(id).classList.toggle('hide',!on[id])});
+  ['streakCard','v-today','pChips','v-breathe','v-guided','v-dhikr','v-sleep','v-focus','mChips','v-progress','v-adhkar','v-settings','v-tansh'].forEach(function(id){$(id).classList.toggle('hide',!on[id])});
   [].forEach.call($('pChips').children,function(c){c.classList.toggle('on',c.dataset.v===sub.practice)});
   [].forEach.call($('mChips').children,function(c){c.classList.toggle('on',c.dataset.v===sub.more)});
   [].forEach.call($('nav').children,function(b){b.classList.toggle('on',b.dataset.v===cur)});render();stressShow();gratShow()}
